@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<meta charset="utf-8">
+<title>Familia Sojo · Amigo Secreto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06241b">
+<style>
+:root{--bg1:#0b3d2e;--bg2:#06241b;--red:#d62839;--red2:#a11625;--gold:#ffc94a;--cream:#fff6e0;--green:#1f8a5b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,var(--bg1),var(--bg2) 75%) fixed;background-color:var(--bg2);color:var(--cream);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:hidden;text-align:center;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh) translateX(30px)}}
+.lights{position:relative;z-index:2;display:flex;justify-content:space-around;height:34px;border-bottom:2px solid #0a1f18}
+.lights i{width:14px;height:20px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:8px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35;filter:brightness(.6)}}
+header{position:relative;z-index:2;padding:14px 16px 4px}
+h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,9vw,44px);color:var(--gold);text-shadow:0 3px 0 var(--red2),0 0 18px rgba(255,201,74,.5);line-height:1.1;user-select:none}
+header p{margin:6px 0 0;font-size:15px;opacity:.9}
+main{position:relative;z-index:2;padding:14px 18px 8px;max-width:460px;margin:0 auto;min-height:55vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.panel{background:rgba(255,246,224,.08);border:2px dashed var(--gold);border-radius:22px;padding:22px 18px;width:100%}
+.panel h2{margin:0 0 10px;font-family:Georgia,serif;color:var(--gold);font-size:22px}
+input{width:100%;font-size:19px;padding:14px;border-radius:14px;border:3px solid var(--gold);background:var(--cream);color:#2b1b12;text-align:center;margin:10px 0;outline:none}
+button{font:inherit;font-weight:700;font-size:18px;padding:14px 22px;border:0;border-radius:999px;background:linear-gradient(var(--red),var(--red2));color:#fff;box-shadow:0 5px 0 #6d0e19,0 8px 16px rgba(0,0,0,.35);cursor:pointer;width:100%}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #6d0e19}
+button:disabled{opacity:.45}
+button.alt{background:linear-gradient(var(--green),#146140);box-shadow:0 5px 0 #0b3b27;font-size:15px;padding:10px 16px;width:auto;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{background:var(--cream);color:#2b1b12;border-radius:999px;padding:6px 12px;font-size:15px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.chip b{color:var(--red);cursor:pointer;padding:0 2px}
+.small{font-size:14px;opacity:.85}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.giftwrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gift{position:relative;width:240px;height:300px;cursor:pointer;margin-top:10px}
+.gift .box{position:absolute;left:14px;bottom:0;width:212px;height:150px;border-radius:8px;background:linear-gradient(90deg,var(--red2),var(--red) 40%,var(--red2));z-index:3;box-shadow:0 14px 28px rgba(0,0,0,.45)}
+.gift .box:before,.gift .lid:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:38px;margin-left:-19px;background:linear-gradient(90deg,#e0a21b,var(--gold),#e0a21b)}
+.gift .lid{position:absolute;left:4px;bottom:144px;width:232px;height:52px;border-radius:8px;background:linear-gradient(90deg,#8c1120,var(--red) 40%,#8c1120);z-index:4;transform-origin:0 100%;transition:transform 3.4s cubic-bezier(.45,0,.2,1);box-shadow:0 6px 10px rgba(0,0,0,.3)}
+.bow{position:absolute;left:50%;top:-34px;width:0;height:0}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:46px;height:38px;border:9px solid var(--gold);border-radius:50% 50% 50% 8%}
+.bow:before{right:2px;transform:rotate(-15deg)}
+.bow:after{left:2px;transform:scaleX(-1) rotate(-15deg)}
+.gift.shake{animation:shake .18s linear 7}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.gift.open .lid{transform:rotate(-112deg) translateY(-6px)}
+.gift .card{position:absolute;left:34px;bottom:28px;width:172px;height:190px;z-index:2;background:linear-gradient(var(--cream),#ffe9b8);color:#2b1b12;border:4px solid var(--gold);border-radius:12px;padding:14px 8px;display:flex;flex-direction:column;justify-content:center;gap:8px;opacity:0;transform:scale(.7);transition:bottom 2.4s ease-out,opacity 1.2s ease,transform 2.4s ease-out}
+.gift .card small{font-size:13px}
+.gift .card strong{font-family:Georgia,serif;font-size:27px;line-height:1.1;color:var(--red2);word-break:break-word}
+.gift.rise .card{bottom:118px;opacity:1;transform:scale(1);box-shadow:0 0 40px rgba(255,201,74,.9)}
+.gift.rise.done .card{z-index:5}
+.glow{position:absolute;left:50%;top:60px;width:300px;height:300px;margin-left:-150px;background:radial-gradient(circle,rgba(255,201,74,.7),transparent 65%);opacity:0;transition:opacity 3s;z-index:1;pointer-events:none}
+.gift.open .glow{opacity:1}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:20;animation:cf 3.2s ease-in forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+#admin{position:relative;z-index:2;max-width:460px;margin:18px auto 30px;padding:0 18px}
+footer{position:relative;z-index:2;padding:6px 0 18px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="lights" id="lights"></div>
+<header>
+  <h1 id="title">🎄 Familia Sojo 🎄</h1>
+  <p>Intercambio de regalos · Navidad 2026 🎅</p>
+</header>
+<main id="stage"></main>
+<section id="admin"></section>
+<footer>✨ Feliz Navidad, Familia Sojo ✨</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* =====================================================
+   1) PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE
+   2) CAMBIA EL PIN DEL ADMINISTRADOR
+   ===================================================== */
+var FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAe017zbQHUW22Pkg6vpBay3fdwr5K0Zvc",
+  authDomain: "sojo-navidad.firebaseapp.com",
+  projectId: "sojo-navidad",
+  storageBucket: "sojo-navidad.firebasestorage.app",
+  messagingSenderId: "386910656592",
+  appId: "1:386910656592:web:d3e81cdac4080f02e61955"
+};
+var ADMIN_PIN = "4444";
+/* ===================================================== */
+
+(function(){
+  var COLORS=["#ff3b4e","#ffc94a","#3ddc97","#4aa8ff","#ff7ad9"];
+  var L=document.getElementById("lights");
+  for(var i=0;i<12;i++){var b=document.createElement("i");b.style.background=COLORS[i%5];b.style.animationDelay=(i*0.25)+"s";L.appendChild(b);}
+  var S=document.getElementById("snow");
+  for(var j=0;j<30;j++){var s=document.createElement("i"),z=3+Math.random()*5;s.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(6+Math.random()*8)+"s;animation-delay:-"+Math.random()*10+"s";S.appendChild(s);}
+
+  var stage=document.getElementById("stage"),adminEl=document.getElementById("admin");
+  var db=null,players=[],game=null,myAssign=null,loaded={p:false,g:false};
+  var meId=null,unsubAssign=null,isAdmin=false,askPin=false,curView="",giftState="closed",resetArmed=false,busy=false,errMsg="";
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function slug(n){return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+  function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
+  function mine(){return players.filter(function(p){return p.id===meId;})[0]||null;}
+  function panel(t){var p=el("div","panel");p.appendChild(el("h2",null,t));return p;}
+
+  function viewKey(){
+    if(errMsg)return "error";
+    if(!loaded.p||!loaded.g)return "loading";
+    if(!mine())return "register";
+    if(game&&game.started)return myAssign?"gift":"late";
+    return "wait";
+  }
+
+  function render(){
+    var k=viewKey();
+    if(k!==curView){curView=k;giftState="closed";buildStage(k);}
+    if(k==="wait")updateWait();
+    renderAdmin();
+  }
+
+  function buildStage(k){
+    stage.innerHTML="";
+    if(k==="error"){
+      var e=panel("😕 Algo falló");e.appendChild(el("p","small",errMsg));stage.appendChild(e);
+    }else if(k==="loading"){
+      var p=panel("🎁 Cargando…");p.appendChild(el("p","small","Preparando la magia navideña…"));stage.appendChild(p);
+    }else if(k==="register"){
+      var r=panel("¡Bienvenido a la fiesta! 🎅");
+      r.appendChild(el("p","small","Escribe tu nombre para entrar. Si ya te registraste antes en este teléfono, dale clic abajo."));
+      
+      var inp=el("input");inp.placeholder="Tu nombre";inp.maxLength=24;inp.autocomplete="off";
+      var btn=el("button",null,"🎁 Entrar al intercambio");
+      
+      btn.onclick=function(){
+        var n=inp.value.trim().replace(/\s+/g," ");
+        if(!n){inp.focus();return;}
+        var id=slug(n) + "-" + Math.random().toString(36).substring(2, 6);
+        btn.disabled=true;btn.textContent="Guardando…";
+        
+        db.collection("players").doc(id).set({name:n,at:Date.now()}).then(function(){
+          meId=id;store("sojo_me",id);listenAssign();render();
+        }).catch(function(){
+          btn.disabled=false;btn.textContent="Error, intenta otra vez";
+        });
+      };
+
+      // Botón por si ya se había registrado en este dispositivo
+      var btnYa = el("button","alt","Ya me registré antes");btnYa.style.marginTop="14px";
+      btnYa.onclick=function(){
+        if(meId && players.filter(function(p){return p.id===meId;})[0]) {
+           render(); 
+        } else {
+           alert("No encontramos tu registro en este teléfono. Escribe tu nombre de nuevo.");
+        }
+      };
+
+      r.appendChild(inp);r.appendChild(btn);r.appendChild(btnYa);stage.appendChild(r);
+    }else if(k==="wait"){
+      var w=panel("¡Ya estás registrado! ✅");
+      var pp=el("p",null,"Hola, ");pp.appendChild(el("b",null,mine().name));
+      pp.appendChild(document.createTextNode(". Espera a que el administrador inicie el sorteo y vuelve a abrir esta página."));
+      w.appendChild(pp);
+      var c=el("div","chips");c.id="waitChips";w.appendChild(c);
+      var t=el("p","small pulse");t.id="waitCount";w.appendChild(t);
+      stage.appendChild(w);
+    }else if(k==="late"){
+      var l=panel("🎅 Llegaste tarde");l.appendChild(el("p","small","El sorteo ya se hizo sin ti. Pídele al administrador que lo reinicie."));stage.appendChild(l);
+    }else if(k==="gift"){buildGift();}
+  }
+
+  function updateWait(){
+    var c=document.getElementById("waitChips"),t=document.getElementById("waitCount");
+    if(!c)return;c.innerHTML="";
+    players.forEach(function(p){c.appendChild(el("span","chip",p.name));});
+    t.textContent="🔔 "+players.length+" "+(players.length===1?"persona registrada":"personas registradas");
+  }
+
+  function buildGift(){
+    var wrap=el("div","giftwrap");
+    var title=el("h2",null,"¡Tu amigo secreto te espera!");title.style.cssText="margin:0;font-family:Georgia,serif;color:var(--gold)";
+    var g=el("div","gift");
+    g.innerHTML='<div class="glow"></div><div class="card"><small>Tu amigo secreto es</small><span style="font-size:34px">🎁</span><strong id="who"></strong></div><div class="lid"><div class="bow"></div></div><div class="box"></div>';
+    g.querySelector("#who").textContent=myAssign;
+    var hint=el("p","small pulse","👆 Toca el regalo para abrirlo");
+    var close=el("button","alt","🔒 Cerrar regalo");close.style.display="none";
+    g.onclick=function(){
+      if(giftState!=="closed")return;
+      giftState="opening";hint.textContent="🤫 Shhh… se está abriendo…";hint.className="small";
+      g.classList.add("shake");
+      setTimeout(function(){g.classList.remove("shake");g.classList.add("open");},1400);
+      setTimeout(function(){g.classList.add("rise");},3600);
+      setTimeout(function(){g.classList.add("done");giftState="open";confetti();hint.textContent="🤐 Es un secreto: no se lo digas a nadie";close.style.display="";},6200);
+    };
+    close.onclick=function(){g.classList.remove("open","rise","done");giftState="closed";hint.textContent="👆 Toca el regalo para abrirlo";hint.className="small pulse";close.style.display="none";};
+    wrap.appendChild(title);wrap.appendChild(g);wrap.appendChild(hint);wrap.appendChild(close);stage.appendChild(wrap);
+  }
+
+  function confetti(){
+    for(var i=0;i<46;i++){
+      var c=el("i","conf");
+      c.style.cssText="left:"+Math.random()*100+"%;background:"+COLORS[i%5]+";animation-delay:"+Math.random()*0.8+"s;border-radius:"+(i%2?"50%":"2px");
+      document.body.appendChild(c);(function(x){setTimeout(function(){x.remove();},4500);})(c);
+    }
+  }
+
+  /* ---------- administrador ---------- */
+  function renderAdmin(){
+    adminEl.innerHTML="";
+    if(!isAdmin){
+      if(askPin){
+        var q=panel("🔑 Acceso de administrador");
+        var pin=el("input");pin.type="password";pin.placeholder="PIN";pin.inputMode="numeric";
+        var ok=el("button",null,"Entrar");
+        ok.onclick=function(){if(pin.value===ADMIN_PIN){isAdmin=true;askPin=false;store("sojo_admin","1");renderAdmin();}else{pin.value="";pin.placeholder="PIN incorrecto";}};
+        q.appendChild(pin);q.appendChild(ok);adminEl.appendChild(q);
+      }
+      return;
+    }
+    var p=panel("👑 Panel del administrador");
+    var started=game&&game.started;
+    p.appendChild(el("p","small",players.length+" registrados"+(started?" · Sorteo realizado ✅":"")));
+    var chips=el("div","chips");
+    players.forEach(function(pl){
+      var c=el("span","chip",pl.name);
+      if(!started){var x=el("b",null,"✕");x.onclick=function(){db.collection("players").doc(pl.id).delete();};c.appendChild(x);}
+      chips.appendChild(c);
+    });
+    p.appendChild(chips);
+    if(!started){
+      var b=el("button",null,players.length<3?"Faltan participantes (mínimo 3)":"🎲 Iniciar sorteo de amigos secretos");
+      b.disabled=players.length<3||busy;b.onclick=startDraw;p.appendChild(b);
+    }else{
+      var r=el("button","alt",resetArmed?"⚠️ Toca otra vez para confirmar":"🔄 Reiniciar sorteo");
+      r.onclick=function(){
+        if(!resetArmed){resetArmed=true;renderAdmin();setTimeout(function(){resetArmed=false;renderAdmin();},4000);return;}
+        resetArmed=false;resetDraw();
+      };
+      p.appendChild(r);
+    }
+    var out=el("button","alt","Salir del modo admin");out.onclick=function(){isAdmin=false;store("sojo_admin",null);renderAdmin();};
+    p.appendChild(document.createElement("br"));p.appendChild(out);
+    adminEl.appendChild(p);
+  }
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  async function startDraw(){
+    if(busy||players.length<3)return;busy=true;renderAdmin();
+    try{
+      var order=shuffle(players); // cada uno le da al siguiente: nadie se toca a sí mismo
+      for(var i=0;i<order.length;i++){
+        await db.collection("assign").doc(order[i].id).set({to:order[(i+1)%order.length].name});
+      }
+      await db.collection("game").doc("state").set({started:true,at:Date.now()});
+    }catch(e){adminEl.appendChild(el("p","small","Ocurrió un error, intenta de nuevo."));}
+    busy=false;renderAdmin();
+  }
+
+  async function resetDraw(){
+    busy=true;
+    try{
+      for(var i=0;i<players.length;i++){await db.collection("assign").doc(players[i].id).delete();}
+      await db.collection("game").doc("state").delete();
+    }catch(e){}
+    busy=false;renderAdmin();
+  }
+
+  /* ---------- datos en la nube ---------- */
+  function listenAssign(){
+    if(unsubAssign){unsubAssign();unsubAssign=null;}
+    myAssign=null;
+    if(!meId)return;
+    unsubAssign=db.collection("assign").doc(meId).onSnapshot(function(s){
+      myAssign=s.exists?String(s.data().to||""):null;render();
+    },function(){});
+  }
+
+  function init(){
+    if(FIREBASE_CONFIG.apiKey==="PEGA_AQUI"){errMsg="Falta pegar la configuración de Firebase en el archivo index.html.";render();return;}
+    try{firebase.initializeApp(FIREBASE_CONFIG);db=firebase.firestore();}catch(e){errMsg="No se pudo conectar con Firebase.";render();return;}
+    meId=store("sojo_me");isAdmin=store("sojo_admin")==="1";
+    
+    var taps=0,tmr;
+    document.getElementById("title").onclick=function(){
+      taps++;clearTimeout(tmr);tmr=setTimeout(function(){taps=0;},1500);
+      if(taps>=5&&!isAdmin){askPin=true;taps=0;renderAdmin();}
+    };
+    
+    db.collection("players").onSnapshot(function(s){
+      players=s.docs.map(function(d){return{id:d.id,name:String(d.data().name||"")};}).filter(function(p){return p.name;}).sort(function(a,b){return a.name.localeCompare(b.name);});
+      loaded.p=true;render();
+    },function(){errMsg="No se pudo leer la base de datos. Revisa las reglas de Firestore.";render();});
+    
+    db.collection("game").doc("state").onSnapshot(function(s){game=s.exists?s.data():null;loaded.g=true;render();},function(){});
+    listenAssign();
+    render();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
