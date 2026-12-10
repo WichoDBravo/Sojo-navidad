@@ -57,6 +57,13 @@ button.alt{background:linear-gradient(var(--green),#146140);box-shadow:0 5px 0 #
 @keyframes cf{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
 #admin{position:relative;z-index:2;max-width:460px;margin:18px auto 30px;padding:0 18px}
 footer{position:relative;z-index:2;padding:6px 0 18px;font-size:13px;opacity:.7}
+/* --- NUEVO: campo de deseo y aviso de presupuesto --- */
+#wishInput{font-size:16px;padding:12px;margin-top:0;}
+.wish-note{font-size:13px;color:var(--gold);background:rgba(255,201,74,.12);border:1px dashed var(--gold);border-radius:12px;padding:10px 12px;margin:6px 0 4px;line-height:1.35;}
+.wish-box{margin:8px 0 4px;background:rgba(255,246,224,.1);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;width:100%;}
+.wish-box small{display:block;font-size:12px;color:var(--gold);letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px;}
+.wish-box p{margin:0;font-size:16px;line-height:1.35;color:var(--cream);word-break:break-word;}
+.wish-box .wish-price{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#2b1b12;background:var(--gold);border-radius:999px;padding:3px 10px;}
 </style>
 </head>
 <body>
@@ -97,7 +104,7 @@ var ADMIN_PIN = "4444";
 
   var stage=document.getElementById("stage"),adminEl=document.getElementById("admin");
   var db=null,players=[],game=null,myAssign=null,loaded={p:false,g:false};
-  var meId=null,unsubAssign=null,isAdmin=false,askPin=false,curView="",giftState="closed",resetArmed=false,busy=false,errMsg="";
+  var meId=null,myWish="",unsubAssign=null,isAdmin=false,askPin=false,curView="",giftState="closed",resetArmed=false,busy=false,errMsg="";
 
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   function slug(n){return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
@@ -131,15 +138,18 @@ var ADMIN_PIN = "4444";
       r.appendChild(el("p","small","Escribe tu nombre para entrar. Si ya te registraste antes en este teléfono, dale clic abajo."));
       
       var inp=el("input");inp.placeholder="Tu nombre";inp.maxLength=24;inp.autocomplete="off";
+      var inpWish=el("input");inpWish.placeholder="¿Qué quieres de regalo?";inpWish.maxLength=120;inpWish.autocomplete="off";inpWish.id="wishInput";
+      var note=el("p","wish-note","🎁 Presupuesto sugerido: máx. 5$. Si quieres regalar más, ¡no hay problema! Solo es una guía.");
       var btn=el("button",null,"🎁 Entrar al intercambio");
       
       btn.onclick=function(){
         var n=inp.value.trim().replace(/\s+/g," ");
+        var wish=inpWish.value.trim().replace(/\s+/g," ");
         if(!n){inp.focus();return;}
         var id=slug(n) + "-" + Math.random().toString(36).substring(2, 6);
         btn.disabled=true;btn.textContent="Guardando…";
         
-        db.collection("players").doc(id).set({name:n,at:Date.now()}).then(function(){
+        db.collection("players").doc(id).set({name:n,wish:wish,at:Date.now()}).then(function(){
           meId=id;store("sojo_me",id);listenAssign();render();
         }).catch(function(){
           btn.disabled=false;btn.textContent="Error, intenta otra vez";
@@ -156,7 +166,7 @@ var ADMIN_PIN = "4444";
         }
       };
 
-      r.appendChild(inp);r.appendChild(btn);r.appendChild(btnYa);stage.appendChild(r);
+      r.appendChild(inp);r.appendChild(inpWish);r.appendChild(note);r.appendChild(btn);r.appendChild(btnYa);stage.appendChild(r);
     }else if(k==="wait"){
       var w=panel("¡Ya estás registrado! ✅");
       var pp=el("p",null,"Hola, ");pp.appendChild(el("b",null,mine().name));
@@ -185,6 +195,13 @@ var ADMIN_PIN = "4444";
     g.querySelector("#who").textContent=myAssign;
     var hint=el("p","small pulse","👆 Toca el regalo para abrirlo");
     var close=el("button","alt","🔒 Cerrar regalo");close.style.display="none";
+
+    // NUEVO: caja con el deseo de la persona asignada + aviso de presupuesto
+    var wishBox=el("div","wish-box");
+    wishBox.innerHTML='<small>🎁 Le gustaría recibir</small><p id="wishText"></p><span class="wish-price">Presupuesto sugerido: máx. 5$</span>';
+    wishBox.querySelector("#wishText").textContent=myWish||"No especificó un deseo. ¡Sorpréndelo con algo lindo!";
+    var wishNote=el("p","wish-note","💡 El regalo máximo sugerido es de 5$. Si quieres regalar algo más grande, ¡no hay ningún problema!");
+
     g.onclick=function(){
       if(giftState!=="closed")return;
       giftState="opening";hint.textContent="🤫 Shhh… se está abriendo…";hint.className="small";
@@ -194,7 +211,7 @@ var ADMIN_PIN = "4444";
       setTimeout(function(){g.classList.add("done");giftState="open";confetti();hint.textContent="🤐 Es un secreto: no se lo digas a nadie";close.style.display="";},6200);
     };
     close.onclick=function(){g.classList.remove("open","rise","done");giftState="closed";hint.textContent="👆 Toca el regalo para abrirlo";hint.className="small pulse";close.style.display="none";};
-    wrap.appendChild(title);wrap.appendChild(g);wrap.appendChild(hint);wrap.appendChild(close);stage.appendChild(wrap);
+    wrap.appendChild(title);wrap.appendChild(g);wrap.appendChild(wishBox);wrap.appendChild(wishNote);wrap.appendChild(hint);wrap.appendChild(close);stage.appendChild(wrap);
   }
 
   function confetti(){
@@ -251,7 +268,8 @@ var ADMIN_PIN = "4444";
     try{
       var order=shuffle(players); // cada uno le da al siguiente: nadie se toca a sí mismo
       for(var i=0;i<order.length;i++){
-        await db.collection("assign").doc(order[i].id).set({to:order[(i+1)%order.length].name});
+        var toPerson=order[(i+1)%order.length];
+        await db.collection("assign").doc(order[i].id).set({to:toPerson.name,wish:String(toPerson.wish||"")});
       }
       await db.collection("game").doc("state").set({started:true,at:Date.now()});
     }catch(e){adminEl.appendChild(el("p","small","Ocurrió un error, intenta de nuevo."));}
@@ -270,10 +288,12 @@ var ADMIN_PIN = "4444";
   /* ---------- datos en la nube ---------- */
   function listenAssign(){
     if(unsubAssign){unsubAssign();unsubAssign=null;}
-    myAssign=null;
+    myAssign=null;myWish="";
     if(!meId)return;
     unsubAssign=db.collection("assign").doc(meId).onSnapshot(function(s){
-      myAssign=s.exists?String(s.data().to||""):null;render();
+      if(s.exists){var d=s.data();myAssign=String(d.to||"");myWish=String(d.wish||"");}
+      else{myAssign=null;myWish="";}
+      render();
     },function(){});
   }
 
@@ -289,7 +309,7 @@ var ADMIN_PIN = "4444";
     };
     
     db.collection("players").onSnapshot(function(s){
-      players=s.docs.map(function(d){return{id:d.id,name:String(d.data().name||"")};}).filter(function(p){return p.name;}).sort(function(a,b){return a.name.localeCompare(b.name);});
+      players=s.docs.map(function(d){return{id:d.id,name:String(d.data().name||""),wish:String(d.data().wish||"")};}).filter(function(p){return p.name;}).sort(function(a,b){return a.name.localeCompare(b.name);});
       loaded.p=true;render();
     },function(){errMsg="No se pudo leer la base de datos. Revisa las reglas de Firestore.";render();});
     
